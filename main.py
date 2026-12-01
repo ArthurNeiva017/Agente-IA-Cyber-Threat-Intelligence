@@ -1,3 +1,6 @@
+import argparse
+
+from app.context import SystemPromptBuilder
 from app.core.config import settings
 from app.core.exceptions import (
     CTIAgentError,
@@ -8,6 +11,7 @@ from app.core.logging import (
     setup_logging,
 )
 from app.llm.factory import get_llm_provider
+from interfaces.cli.main import run_cli
 
 
 def main() -> int:
@@ -59,6 +63,14 @@ def main() -> int:
         print(settings.ollama_embedding_model)
 
         print("\nStatus da arquitetura: OK")
+        builder = SystemPromptBuilder()
+        context = builder.build()
+
+        print("\nContext System:")
+        print("Status: Online")
+        print(f"Documentos: {context.document_count}")
+        print(f"Caracteres: {context.character_count}")
+        print(f"Context Hash: {context.context_hash}")
 
         logger.info("Inicialização concluída com sucesso.")
 
@@ -70,4 +82,18 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description="CTI AI Agent")
+
+    parser.add_argument(
+        "--chat",
+        action="store_true",
+        help="Iniciar interface conversacional.",
+    )
+
+    args = parser.parse_args()
+
+    if args.chat:
+        run_cli()
+
+    else:
+        raise SystemExit(main())

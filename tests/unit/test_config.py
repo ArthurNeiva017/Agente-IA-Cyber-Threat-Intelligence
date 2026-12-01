@@ -1,4 +1,3 @@
-
 from app.core.config import (
     Settings,
     get_settings,
@@ -34,4 +33,3 @@ def test_settings_cache():
     second = get_settings()
 
     assert first is second
-

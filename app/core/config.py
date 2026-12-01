@@ -23,6 +23,31 @@ class Settings(BaseSettings):
     ollama_fallback_model: str = "qwen3.5:4b"
     ollama_embedding_model: str = "bge-m3"
 
+    # Agent Loop
+
+    agent_max_iterations: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+    )
+
+    agent_max_tool_calls: int = Field(
+        default=10,
+        ge=1,
+        le=50,
+    )
+
+    agent_recursion_limit: int = Field(
+        default=40,
+        ge=10,
+        le=200,
+    )
+
+    agent_execution_timeout: float = Field(
+        default=180,
+        gt=0,
+    )
+
     # LLM
     llm_temperature: float = Field(
         default=0.2,
